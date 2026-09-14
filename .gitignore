@@ -1,0 +1,13 @@
+# Virtual Environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Pesos de modelos de ML / Visão 
+*.pt
+*.onnx
+
+# Variáveis de ambiente locais
+.env
