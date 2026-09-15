@@ -55,7 +55,7 @@ export default function InspectionCanvas({
 
                 // Tag superior com ID e classe
                 const label = `#${String(det.id).padStart(2,'0')} ${det.class_name} ${Math.round(det.confidence * 100)}%`;
-                ctx.font = 'bold 14px "JetBrains Mono", monospace';
+                ctx.font = 'bold 14px "Ubuntu Mono", monospace';
                 const textWidth = ctx.measureText(label).width;
 
                 ctx.fillStyle = color;
