@@ -11,7 +11,7 @@ export default function App() {
   const [explanations, setExplanations] = useState({});
   const [selectedId, setSelectedId] = useState(null);
   const [isProcessing, setIsProcessing] = useState(false);
-  const [statusLog, setStatusLog] = useState('Pronto');
+  const [statusLog, setStatusLog] = useState('ready');
 
   // 1. Upload de ficheiro
   const handleFileChange = (e) => {
@@ -114,9 +114,9 @@ export default function App() {
   const getSeverityBadge = (sev) => {
     const map = {
       critical: 'badge badge-critical',
-      high:     'badge badge-high',
-      medium:   'badge badge-medium',
-      low:      'badge badge-low',
+      high: 'badge badge-high',
+      medium: 'badge badge-medium',
+      low: 'badge badge-low',
     };
     return (
       <span className={map[sev] || 'badge'}>
