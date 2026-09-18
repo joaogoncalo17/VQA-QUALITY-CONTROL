@@ -92,7 +92,7 @@ class VisualInspector:
                 # Coordenadas inteiras absolutas (x1, y1, x2, y2)
                 coords = tuple(map(int, b.xyxy[0].tolist()))
                 cls_id = int(b.cls[0].item())
-                class_name = self.model.names[cls_id]
+                class_name = self.model.names[cls_id]   
                 confidence = round(float(b.conf[0].item()), 3)
 
                 # Extrai a ROI com contexto
