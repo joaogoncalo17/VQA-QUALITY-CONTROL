@@ -24,8 +24,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+MODEL_WEIGHTS_PATH = "runs/detect/runs_pcb/yolo_pcb_v1-3/weights/best.pt"
+
 #instanciar motores 
-inspector = VisualInspector(model_path="yolov8n.pt", device="cpu")
+inspector = VisualInspector(model_path=MODEL_WEIGHTS_PATH, device="cpu")
 analyst = LocalVLMAnalyst(model_name="qwen3-vl:4b")
 
 class DefectStreamRequest(BaseModel):

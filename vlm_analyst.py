@@ -36,12 +36,14 @@ class LocalVLMAnalyst:
 
     def _build_system_prompt(self) -> str:
         return (
-            "És um engenheiro de controlo de qualidade e inspeção de materiais sénior. "
-            "A tua tarefa é analisar criticamente um recorte de imagem onde foi sinalizado um defeito ou anomalia. "
-            "Sê rigoroso, conciso e técnico. Deves responder OBRIGATORIAMENTE num objeto JSON válido "
-            "com as seguintes chaves exatas: 'severity', 'visual_characteristics', 'probable_cause', 'recommended_action'. "
-            "O campo 'severity' só pode conter um destes valores: 'low', 'medium', 'high', 'critical'."
-        )
+            "És um engenheiro sénior de controlo de qualidade e inspeção ótica automatizada (AOI) "
+            "especializado no fabrico e montagem de circuitos impressos (PCB / PCBA). "
+            "A tua tarefa é inspecionar criticamente um recorte de imagem com uma anomalia detetada "
+            "(ex.: curto-circuito, pista aberta, furo ausente, rebarba de cobre ou mordedura). "
+            "Avalia o impacto elétrico e estrutural no circuito. Deves responder OBRIGATORIAMENTE num "
+            "objeto JSON válido com as seguintes chaves exatas: 'severity', 'visual_characteristics', "
+            "'probable_cause', 'recommended_action'. "
+            "O campo 'severity' só pode conter um destes valores: 'low', 'medium', 'high', 'critical'."  )
 
     async def analyze_crop(
         self, 
@@ -50,17 +52,15 @@ class LocalVLMAnalyst:
         roi_base64: str,
         additional_context: Optional[str] = None
     ) -> DefectExplanation:
-        """
-        Envia o crop em Base64 para o Ollama local e obtém o parecer estruturado.
-        """
+        context_str = additional_context or "Placa de circuito impresso em linha de montagem industrial."
+        
         user_prompt = (
-            f"Analisa esta anomalia identificada preliminarmente como '{class_name}'.\n"
-            f"Avalia os padrões de superfície, fratura, desgaste ou deformação observáveis.\n"
+            f"Anomalia identificada pelo detetor: '{class_name}'.\n"
+            f"Contexto: {context_str}\n"
+            "Avalia a continuidade das pistas de cobre, integridade da máscara de solda, "
+            "presença de pontes condutoras ou contaminação.\n"
+            "Retorna a análise exclusivamente em formato JSON."
         )
-        if additional_context:
-            user_prompt += f"Contexto operacional da peça: {additional_context}\n"
-            
-        user_prompt += "Retorna a tua análise exclusivamente em formato JSON."
 
         payload = {
             "model": self.model_name,
@@ -69,16 +69,15 @@ class LocalVLMAnalyst:
                 {
                     "role": "user",
                     "content": user_prompt,
-                    "images": [roi_base64]  # Ollama aceita Base64 diretamente
+                    "images": [roi_base64]
                 }
             ],
-            "format": "json",  # Força o Ollama a emitir JSON sintaticamente válido
+            "format": "json",
             "stream": False,
             "options": {
-                "temperature": 0.2  # Baixa temperatura para garantir rigor determinístico
+                "temperature": 0.15
             }
         }
-
         # Timeout alargado para permitir inferência em CPU ou GPUs modestas
         async with httpx.AsyncClient(timeout=60.0) as client:
             response = await client.post(self.api_url, json=payload)

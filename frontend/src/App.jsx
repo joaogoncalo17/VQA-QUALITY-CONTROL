@@ -63,7 +63,7 @@ export default function App() {
           defect_id: d.id,
           class_name: d.class_name,
           roi_base64: d.roi_base64,
-          context: 'Componente sob controlo de qualidade visual industrial.'
+          context: 'Inspeção ótica de PCB: avaliação de integridade de pistas e furos.'
         }))
       };
 
